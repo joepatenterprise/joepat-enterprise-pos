@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#064b35"><meta name="description" content="JOEPAT ENTERPRISE cashier and sales management app">
+<title>JOEPAT ENTERPRISE POS</title><link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./icons/icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;font-family:Arial,sans-serif;background:linear-gradient(145deg,#eaf5ef,#fff);color:#12352a}
+main{width:min(100%,440px);padding:30px 26px;text-align:center;background:#fff;border:1px solid #d5e5dc;border-radius:24px;box-shadow:0 18px 55px #00321e20}
+img{width:112px;height:112px;border-radius:24px}h1{font-size:25px;color:#064b35}p{color:#52665c;line-height:1.5}
+a,button{display:block;width:100%;padding:15px;margin-top:14px;border:0;border-radius:12px;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer}
+.open{background:#07583d;color:white}.install{background:#f5d326;color:#064b35}small{display:block;margin-top:18px;color:#718078}
+</style></head><body><main><img src="./icons/icon-192.png" alt="JOEPAT POS icon"><h1>JOEPAT ENTERPRISE POS</h1>
+<p>Cashier and Sales Management</p><a class="open" href="https://script.google.com/macros/s/AKfycbzWdUeg6hat4Pp_uw1_jea86DG5S8tw8XWpzk18fM_6h8frksaG3GzqWdruuew69x7V/exec">Open Cashier Login</a>
+<button class="install" id="install" hidden>Install JOEPAT POS</button>
+<small>Internet connection required. Your existing Google Apps Script login and Google Sheets system remain in use.</small></main>
+<script>
+if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(console.error));
+let promptEvent;const b=document.getElementById("install");
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();promptEvent=e;b.hidden=false;});
+b.addEventListener("click",async()=>{if(!promptEvent)return;promptEvent.prompt();await promptEvent.userChoice;promptEvent=null;b.hidden=true;});
+</script></body></html>
